@@ -51,7 +51,7 @@ public partial class MainWindow
             Color disc = paused ? _orange.Color.WithAlpha(ResumeDiscAlpha) : Colors.White.WithAlpha(PauseDiscAlpha);
             _recordPauseDisc.BeginAnimation(SolidColorBrush.ColorProperty, new ColorAnimation(disc, Ms(300)));
         }
-        RecordBigLabel.Text = paused ? "OBS · Пауза" : "OBS · Запись";
+        RecordBigLabel.Text = paused ? "OBS · Paused" : "OBS · Recording";
         RecordBigLabel.Foreground = paused ? _orange : Brushes.White;
         RecordText.Opacity = BubbleRecordText.Opacity = RecordBigTime.Opacity = paused ? PausedOpacity : 1;
         RecordInfo.Text = DescribeRecording();
@@ -71,10 +71,10 @@ public partial class MainWindow
     {
         (string caption, string title) = _obs.State switch
         {
-            ObsService.Link.Ready => (_obs.Scene.Length > 0 ? $"OBS · Сцена «{_obs.Scene}»" : "OBS", _obs.Busy ? "Запускается…" : "Не пишет"),
-            ObsService.Link.Disabled => ("Инструменты → Настройки сервера WebSocket", "Включите сервер в OBS"),
-            ObsService.Link.Refused => ("Пароль сервера WebSocket не подошёл", "OBS не пустил"),
-            _ => ("Остров подключится сам", "OBS не запущен"),
+            ObsService.Link.Ready => (_obs.Scene.Length > 0 ? $"OBS · Scene \"{_obs.Scene}\"" : "OBS", _obs.Busy ? "Starting…" : "Not recording"),
+            ObsService.Link.Disabled => ("Tools → WebSocket Server Settings", "Enable server in OBS"),
+            ObsService.Link.Refused => ("WebSocket server password mismatch", "OBS refused"),
+            _ => ("Island will connect automatically", "OBS not running"),
         };
         RecordSetCaption.Text = caption;
         RecordSetTitle.Text = title;
@@ -100,8 +100,8 @@ public partial class MainWindow
 
     string DescribeRecording()
     {
-        string size = _obs.Bytes >= Gigabyte ? (_obs.Bytes / Gigabyte).ToString("0.0") + " ГБ"
-            : _obs.Bytes > 0 ? Math.Round(_obs.Bytes / Megabyte) + " МБ" : "";
+        string size = _obs.Bytes >= Gigabyte ? (_obs.Bytes / Gigabyte).ToString("0.0") + " GB"
+            : _obs.Bytes > 0 ? Math.Round(_obs.Bytes / Megabyte) + " MB" : "";
         string scene = _obs.Scene.Length > 0 ? $"«{_obs.Scene}»" : "";
         return string.Join(" · ", new[] { size, scene }.Where(part => part.Length > 0));
     }
@@ -137,7 +137,7 @@ public partial class MainWindow
     void OnRecordingSaved(string path, TimeSpan length)
     {
         if (_panel is Panel.Record) _panel = Panel.None;
-        Notify(Glyph.Folder, _red, "Запись сохранена · " + DescribeElapsed(length), Path.GetFileName(path), RecordNoticeSeconds,
+        Notify(Glyph.Folder, _red, "Recording saved · " + DescribeElapsed(length), Path.GetFileName(path), RecordNoticeSeconds,
             open: () => ShowInFolder(path));
     }
 

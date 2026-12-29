@@ -118,7 +118,7 @@ public partial class MainWindow
     {
         if (_views.ContainsKey(View.Settings))
         {
-            LyricsState.Text = Settings.Lyrics ? "Вкл" : "Выкл";
+            LyricsState.Text = Settings.Lyrics ? "On" : "Off";
             RimSwitch.Set(Settings.Rim, animate);
             AppVolumeSwitch.Set(Settings.AppVolume, animate);
             NetworkSwitch.Set(Settings.Network, animate);
@@ -157,10 +157,10 @@ public partial class MainWindow
         UpdateVersion.Text = version.ToString();
         UpdateFrom.Text = stage switch
         {
-            Updater.Stage.Checking => "проверяю…",
-            Updater.Stage.Latest => "последняя версия",
-            Updater.Stage.Failed => "не получилось",
-            _ => found ? "вместо " + Updater.CurrentVersion : "",
+            Updater.Stage.Checking => "Checking…",
+            Updater.Stage.Latest => "latest version",
+            Updater.Stage.Failed => "failed",
+            _ => found ? "instead of " + Updater.CurrentVersion : "",
         };
         UpdateNotes.SetVisible(found && _updater.Notes.Length > 0);
         string notes = string.Join('\n', _updater.Notes.Select(note => "·  " + note));
@@ -171,10 +171,10 @@ public partial class MainWindow
         UpdateLoad.SetVisible(loading);
         UpdateButton.Content = stage switch
         {
-            Updater.Stage.Available => "Обновить и перезапустить",
-            Updater.Stage.Checking => "Проверяю…",
-            Updater.Stage.Failed => "Попробовать ещё раз",
-            _ => "Проверить ещё раз",
+            Updater.Stage.Available => "Update and restart",
+            Updater.Stage.Checking => "Checking…",
+            Updater.Stage.Failed => "Try again",
+            _ => "Check again",
         };
         if (found) UpdateButton.Background = _orange;
         else UpdateButton.ClearValue(BackgroundProperty);
@@ -186,7 +186,7 @@ public partial class MainWindow
 
     void ShowUpdateProgress()
     {
-        UpdateBytes.Text = $"{_updater.DownloadedBytes >> MegabyteShift} из {_updater.TotalBytes >> MegabyteShift} МБ";
+        UpdateBytes.Text = $"{_updater.DownloadedBytes >> MegabyteShift} of {_updater.TotalBytes >> MegabyteShift} MB";
         LoadingText.Text = _updater.Percent + "%";
         var fill = new DoubleAnimation(_updater.Percent / 100.0, Ms(200));
         UpdateRing.BeginAnimation(Ring.ProgressProperty, fill);
@@ -384,16 +384,16 @@ public partial class MainWindow
         ((RadioButton)LyricChangeStrip.Children[(int)Settings.LyricChange]).IsChecked = true;
         BackdropText.Text = Settings.Backdrop switch
         {
-            Backdrop.Matrix => "Матрица",
-            Backdrop.Stars => "Звёзды",
-            Backdrop.MatrixAndStars => "Матрица и звёзды",
-            _ => "Свечение",
+            Backdrop.Matrix => "Matrix",
+            Backdrop.Stars => "Stars",
+            Backdrop.MatrixAndStars => "Matrix and stars",
+            _ => "Glow",
         };
         LyricChangeText.Text = Settings.LyricChange switch
         {
-            LyricChange.Wave => "Волна по буквам",
-            LyricChange.Drum => "Барабан по словам",
-            _ => "Плавно",
+            LyricChange.Wave => "Wave by letters",
+            LyricChange.Drum => "Drum by words",
+            _ => "Smooth",
         };
         foreach (RadioButton dot in AccentStrip.Children)
         {

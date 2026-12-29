@@ -64,7 +64,7 @@ public partial class MainWindow
     }
 
     void RefreshActivityCount() => ActivityCount.Text = HasActivity ? _activities.Length.ToString() :
-        !Settings.Activities ? "Выкл" : Settings.GameMode ? "Пауза" : "Вкл";
+        !Settings.Activities ? "Off" : Settings.GameMode ? "Paused" : "On";
 
     internal void ShowActivities(LiveTask[] tasks)
     {

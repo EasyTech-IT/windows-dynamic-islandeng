@@ -22,9 +22,9 @@ public partial class ActivitiesView : UserControl
         }
         Height = 96 + Math.Max(68, 54 * Math.Min(tasks.Length, 5));
         Hint.SetVisible(tasks.Length == 0);
-        Hint.Text = !Settings.Activities ? "Следить за окнами операций и файлами в папке «Загрузки» на этом компьютере."
-            : Settings.GameMode ? "Отслеживание приостановлено в игровом режиме."
-            : "Пока нет операций. Здесь появятся загрузки и прогресс работы с файлами.";
+        Hint.Text = !Settings.Activities ? "Track operation windows and files in the Downloads folder on this computer."
+            : Settings.GameMode ? "Tracking paused in game mode."
+            : "No operations yet. Downloads and file operations will appear here.";
     }
 
     void Enable_Click(object sender, RoutedEventArgs e)

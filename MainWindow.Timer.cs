@@ -41,7 +41,7 @@ public partial class MainWindow
     void StartTimer(TimeSpan total)
     {
         _countdown.Start(total);
-        BigTimerLabel.Text = "Таймер · " + DescribeDuration(total);
+        BigTimerLabel.Text = "Timer · " + DescribeDuration(total);
         _panel = Panel.None;
         SyncTimer();
         UpdateView();
@@ -56,7 +56,7 @@ public partial class MainWindow
     }
 
     static string DescribeDuration(TimeSpan t) =>
-        t.TotalSeconds >= 60 ? (int)Math.Round(t.TotalMinutes) + " мин" : (int)t.TotalSeconds + " с";
+        t.TotalSeconds >= 60 ? (int)Math.Round(t.TotalMinutes) + " min" : (int)t.TotalSeconds + " s";
 
     void SyncTimer()
     {
@@ -125,7 +125,7 @@ public partial class MainWindow
         _ringing = true;
         _alarm.Ring();
 
-        Notify(Glyph.Bell, _orange, "Таймер", "Время вышло · " + total, RingNoticeSeconds, true);
+        Notify(Glyph.Bell, _orange, "Timer", "Time's up · " + total, RingNoticeSeconds, true);
         NoticeTurn.CenterY = BellPivotY;
         NoticeTurn.BeginAnimation(RotateTransform.AngleProperty, Rounds(Sway(TimeSpan.Zero, RingSwingTime, 24, -22, 17, -13, 8, -4, 0)));
         RootMove.BeginAnimation(TranslateTransform.XProperty, Rounds(Sway(TimeSpan.Zero, RingSwingTime * 0.7, -3.5, 3.5, -3, 3, -2, 1.5, -1, 0)));

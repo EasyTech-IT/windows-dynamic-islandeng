@@ -55,7 +55,7 @@ public partial class MainWindow
     {
         var picker = new AreaPicker(QrReader.Desktop);
         _pickingArea = true;
-        Notify(Glyph.Qr, Brushes.White, "Обведите QR-код", "Esc или правая кнопка — отмена", PickerHintSeconds, true);
+        Notify(Glyph.Qr, Brushes.White, "Outline QR code", "Esc or right-click to cancel", PickerHintSeconds, true);
         try
         {
             picker.ShowDialog();
@@ -74,7 +74,7 @@ public partial class MainWindow
     {
         if (string.IsNullOrWhiteSpace(found))
         {
-            Notify(Glyph.Qr, _dim, "QR-код не найден", inArea ? "В выбранной области его не видно" : "На экране его не видно", force: true);
+            Notify(Glyph.Qr, _dim, "QR code not found", inArea ? "Not visible in selected area" : "Not visible on screen", force: true);
             return;
         }
 
@@ -82,7 +82,7 @@ public partial class MainWindow
         bool link = Uri.TryCreate(text, UriKind.Absolute, out Uri? address)
             && (address.Scheme == Uri.UriSchemeHttp || address.Scheme == Uri.UriSchemeHttps);
         bool copied = Copy(text);
-        string title = link ? copied ? "Скопировано · клик откроет" : "Ссылка · клик откроет" : copied ? "Текст скопирован" : "QR-код";
+        string title = link ? copied ? "Copied · click to open" : "Link · click to open" : copied ? "Text copied" : "QR code";
         Notify(Glyph.Qr, Brushes.White, title, text.ReplaceLineEndings(" "), QrNoticeSeconds, true, open: link ? () => OpenLink(address!) : null);
     }
 

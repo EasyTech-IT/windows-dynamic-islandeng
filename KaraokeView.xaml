@@ -10,7 +10,7 @@
             <RowDefinition Height="32"/>
         </Grid.RowDefinitions>
         <local:RowList>
-            <Button Content="КАРАОКЕ" Style="{DynamicResource BackButton}" Click="Back_Click"/>
+            <Button Content="KARAOKE" Style="{DynamicResource BackButton}" Click="Back_Click"/>
         </local:RowList>
         <TextBlock x:Name="Track" Grid.Row="1" Margin="14,0,14,4" TextTrimming="CharacterEllipsis"
                    FontWeight="SemiBold" Foreground="{DynamicResource Dim}" FontSize="13"/>

@@ -105,7 +105,7 @@ public partial class MainWindow
     void SyncShelfHint()
     {
         bool empty = _shelf.Items.Count == 0;
-        ShelfHintText.Text = _dragOver ? "Отпустите, чтобы положить" : "Перетащите сюда файлы";
+        ShelfHintText.Text = _dragOver ? "Release to drop" : "Drag files here";
         ShelfHintMore.Opacity = _dragOver ? 0 : 1;
         ShelfHint.IsHitTestVisible = empty && !_dragOver;
         ShelfHint.BeginAnimation(OpacityProperty, new DoubleAnimation(empty ? 1 : 0, Ms(200)));
@@ -117,7 +117,7 @@ public partial class MainWindow
 
     void ShelfAdd_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFileDialog { Title = "Положить на полку", Multiselect = true };
+        var dialog = new OpenFileDialog { Title = "Put on Shelf", Multiselect = true };
         bool picked;
         _pickingFiles = true;
         try { picked = dialog.ShowDialog(this) == true; }

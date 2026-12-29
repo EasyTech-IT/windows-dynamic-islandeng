@@ -1,81 +1,81 @@
 <div align="center">
 
-# Dynamic Island для Windows
+# Dynamic Island for Windows
 
-Музыка, таймер и системные уведомления у верхнего края экрана.
+Music, timer, and system notifications at the top edge of your screen.
 
-**[Скачать DynamicIsland.exe](https://github.com/mihailkotovski/DynamicIsland/releases/latest/download/DynamicIsland.exe)** · [Все версии](https://github.com/mihailkotovski/DynamicIsland/releases)
+**[Download DynamicIsland.exe](https://github.com/mihailkotovski/DynamicIsland/releases/latest/download/DynamicIsland.exe)** · [All Releases](https://github.com/mihailkotovski/DynamicIsland/releases)
 
-Windows 10 (2004 и новее) и Windows 11 · x64 · Без установки
+Windows 10 (2004 and newer) and Windows 11 · x64 · Portable (No installation required)
 
-<img src="docs/player-demo.gif" alt="Остров раскрывается в плеер с обложкой, эквалайзером и синхронным текстом песни">
+<img src="docs/player-demo.gif" alt="Island expands into a player with album art, equalizer, and synchronized lyrics">
 
 </div>
 
-## Музыка
+## Music
 
-Остров работает с плеерами и браузерами, которые поддерживают управление музыкой через Windows. Клик по обложке открывает приложение, в котором играет трек.
+The island works with players and browsers that support media control through Windows. Clicking the album art opens the playing application.
 
-Нажмите на текст в плеере, чтобы открыть **караоке**. Клик по строке перемотает песню к этому месту, если плеер поддерживает перемотку. Чтобы видеть слова рядом с курсором, откройте **Настройки → Текст песен → У курсора**.
+Click the text in the player to open **karaoke**. Clicking a line jumps the song to that timestamp if the player supports seeking. To see lyrics near your cursor, open **Settings → Lyrics → Near Cursor**.
 
-## Управление
+## Controls
 
-| Действие | Результат |
+| Action | Result |
 | --- | --- |
-| Клик или жест вниз | Раскрыть плеер, таймер, панель записи или часы |
-| Правый клик | Открыть меню |
-| Жест влево / вправо | Следующий / предыдущий трек |
-| Колесо над свёрнутым островом | Общая громкость |
-| Колесо над раскрытым плеером | Громкость приложения |
-| Ctrl + колесо | Переключиться между источниками музыки |
-| Нажатие на колесо | Скрыть остров на 5 секунд |
+| Click or drag down | Expand player, timer, record panel, or clock |
+| Right-click | Open menu |
+| Drag left / right | Next / previous track |
+| Scroll wheel over collapsed island | Master volume |
+| Scroll wheel over expanded player | App volume |
+| Ctrl + scroll wheel | Switch between music sources |
+| Middle-click | Hide island for 5 seconds |
 
-<p align="center"><img src="docs/drag-demo.gif" alt="Потяните часы вниз, чтобы увидеть дату, погоду, громкость и заряд наушников"></p>
+<p align="center"><img src="docs/drag-demo.gif" alt="Drag the clock down to see date, weather, volume, and headset battery"></p>
 
-Остров показывает заряд Bluetooth-наушников, если он доступен в Windows. Уведомления о Wi-Fi и VPN можно отключить в настройках.
+The island displays Bluetooth headset battery levels when available in Windows. Wi-Fi and VPN notifications can be turned off in settings.
 
-## Меню
+## Menu
 
 <table>
 <tr>
-<td width="46%"><img src="docs/menu-demo.gif" alt="Открытие микшера из меню и регулировка громкости музыки"></td>
+<td width="46%"><img src="docs/menu-demo.gif" alt="Opening the mixer from the menu and adjusting music volume"></td>
 <td>
 
-**Микшер звука.** Настройте громкость каждого приложения или нажмите на его значок, чтобы выключить звук.
+**Sound Mixer.** Adjust volume for each application or click its icon to mute.
 
-**Полка.** Перетащите файл на остров, затем с полки в папку или чат. Оригинал останется на месте.
+**Shelf.** Drag a file onto the island, then from the shelf into a folder or chat. The original file remains in place.
 
-**QR-код с экрана.** Выделите область или просканируйте весь экран. Остров скопирует результат в буфер обмена.
+**Screen QR Code.** Select an area or scan the entire screen. The island copies the result to the clipboard.
 
-**Погода.** Прогноз на пять часов для выбранного города или текущего местоположения.
+**Weather.** Five-hour forecast for the selected city or current location.
 
 </td>
 </tr>
 </table>
 
-## Таймер и запись OBS
+## Timer and OBS Recording
 
-Пока играет музыка, отсчёт и время записи видны рядом с треком. Нажмите на нужный индикатор, чтобы открыть управление.
+While music is playing, countdown timers and recording status are visible next to the track. Click the indicator to open controls.
 
-<p align="center"><img src="docs/timer-bubble.gif" alt="Таймер рядом с треком раскрывается в панель с паузой и отменой"></p>
+<p align="center"><img src="docs/timer-bubble.gif" alt="Timer next to the track expands into a panel with pause and cancel controls"></p>
 
-- **Таймер.** Выберите от 1 до 99 минут колёсиком мыши. Нажмите на остров, чтобы выключить звонок.
-- **Запись OBS.** В OBS 28+ включите сервер через **Инструменты → Настройки сервера WebSocket**. Запускайте, приостанавливайте и завершайте запись из меню острова. Клик по уведомлению «Запись сохранена» откроет папку с видео.
+- **Timer.** Choose 1 to 99 minutes with the mouse scroll wheel. Click the island to stop the alarm.
+- **OBS Recording.** In OBS 28+, enable the server via **Tools → WebSocket Server Settings**. Start, pause, and stop recording from the island menu. Clicking the "Recording saved" notification opens the video folder.
 
-## Настройки
+## Settings
 
-- **Экран и режимы** — выбор монитора, скрытие за краем экрана, игровой режим и энергосбережение.
-- **Текущие операции** — прогресс копирования и распаковки, размер загрузок из браузера. По умолчанию выключены.
-- **Обновление** — новая версия устанавливается по кнопке «Обновить и перезапустить».
+- **Display and Modes** — monitor selection, screen edge hiding, game mode, and power saving.
+- **Current Operations** — file copy and extraction progress, browser download sizes. Disabled by default.
+- **Update** — new versions install via the "Update and Restart" button.
 
-В меню **Оформление** можно изменить размер и отступ острова, цвет, фон плеера и вид эквалайзера.
+In the **Appearance** menu, you can change the island size and margins, color, player background, and equalizer style.
 
-### Кот Бас
+### Bass the Cat
 
-Включите **Оформление → Кот Бас**. Бас кивает в такт музыке и засыпает на паузе. Когда музыка не играет, наведите на Баса курсор, чтобы увидеть часы.
+Enable **Appearance → Bass the Cat**. Bass nods to the music and falls asleep when paused. When no music is playing, hover over Bass to see the clock.
 
-<p align="center"><img src="docs/bass.gif" alt="Кот Бас показывает часы, двигается под музыку и засыпает"></p>
+<p align="center"><img src="docs/bass.gif" alt="Bass the cat shows the clock, moves to music, and falls asleep"></p>
 
 ---
 
-[Сборка и тесты](docs/development.md) · [Конфиденциальность](docs/privacy.md)
+[Building and Tests](docs/development.md) · [Privacy](docs/privacy.md)

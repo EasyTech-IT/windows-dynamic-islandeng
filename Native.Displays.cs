@@ -7,7 +7,7 @@ static partial class Native
 {
     internal sealed record Display(IntPtr Handle, string Id, Int32Rect Bounds, bool Primary)
     {
-        public string Label => $"Экран {Id.Replace(@"\\.\DISPLAY", "")} · {Bounds.Width}×{Bounds.Height}";
+        public string Label => $"Display {Id.Replace(@"\\.\DISPLAY", "")} · {Bounds.Width}×{Bounds.Height}";
     }
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]

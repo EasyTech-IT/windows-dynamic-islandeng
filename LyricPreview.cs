@@ -7,7 +7,7 @@ namespace DynamicIsland;
 
 sealed class LyricPreview : Grid
 {
-    static readonly string[] Lines = ["Одна строка", "за другой", "и ещё одна"];
+    static readonly string[] Lines = ["One line", "after another", "and one more"];
     static readonly TimeSpan LineTime = TimeSpan.FromSeconds(1.7);
 
     readonly CompactLyric[] _blocks = [Block(), Block()];

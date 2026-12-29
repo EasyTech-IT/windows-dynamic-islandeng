@@ -7,8 +7,8 @@ namespace DynamicIsland;
 public partial class MainWindow
 {
     const double HeadsetSeconds = 3.6;
-    const string ConnectedLabel = "Подключено";
-    const string LowChargeLabel = "Низкий заряд";
+    const string ConnectedLabel = "Connected";
+    const string LowChargeLabel = "Low Battery";
     static readonly string[] EarbudNames = ["pods", "buds"];
     static readonly TimeSpan HeadsetGadgetDelay = TimeSpan.FromMilliseconds(80);
     static readonly TimeSpan HeadsetFillDelay = TimeSpan.FromMilliseconds(250);

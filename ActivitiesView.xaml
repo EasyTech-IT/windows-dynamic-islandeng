@@ -28,11 +28,11 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
         <local:RowList>
-            <Button Content="ТЕКУЩИЕ ОПЕРАЦИИ" Style="{DynamicResource BackButton}" Click="Back_Click"/>
+            <Button Content="CURRENT OPERATIONS" Style="{DynamicResource BackButton}" Click="Back_Click"/>
             <Button Style="{DynamicResource RowButton}" Click="Enable_Click">
                 <Grid>
                     <local:Icon Style="{DynamicResource RowIcon}" Kind="Folder"/>
-                    <TextBlock Style="{DynamicResource RowLabel}" Text="Показывать прогресс"/>
+                    <TextBlock Style="{DynamicResource RowLabel}" Text="Show progress"/>
                     <local:Toggle x:Name="EnabledSwitch" Style="{DynamicResource RowSwitch}"/>
                 </Grid>
             </Button>

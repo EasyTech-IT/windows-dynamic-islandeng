@@ -26,9 +26,9 @@ public partial class ModesView : UserControl
     {
         string label = Settings.Monitor switch
         {
-            "" => "Основной",
-            Follow => "Активное окно",
-            var id => Native.Displays().FirstOrDefault(d => d.Id == id)?.Label ?? "Основной · резерв",
+            "" => "Primary",
+            Follow => "Active window",
+            var id => Native.Displays().FirstOrDefault(d => d.Id == id)?.Label ?? "Primary · fallback",
         };
         SetMonitorLabel(label, animate && SystemParameters.ClientAreaAnimation);
     }

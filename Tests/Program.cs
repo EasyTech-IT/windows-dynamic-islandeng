@@ -72,7 +72,7 @@ static class Program
             long start = GC.GetAllocatedBytesForCurrentThread();
             for (int i = 0; i < 100; i++)
             {
-                var row = new Lyric($"Строка {i} для проверки прокрутки текста песни в плеере") { Width = 340 };
+                var row = new Lyric($"Line {i} to check player text scrolling") { Width = 340 };
                 rows.Children.Add(row);
                 row.Measure(size);
             }
@@ -104,7 +104,7 @@ static class Program
             bar.Arrange(new Rect(size));
             Check(!bar.Advance(dt, null, hover) && bar.IsArrangeValid, "paused bar skips redraw");
         }
-        var row = new Lyric("Весна, свет и ветер") { Width = 340 };
+        var row = new Lyric("Spring, light and wind") { Width = 340 };
         row.Measure(new Size(340, double.PositiveInfinity));
         row.Arrange(new Rect(row.DesiredSize));
         var pointer = new Point(35, 8);
@@ -128,7 +128,7 @@ static class Program
         {
             bool over = false;
             using var overlay = new PointerLyric(new FontFamily("Segoe UI"), () => over);
-            overlay.ShowLine("Строка для проверки движения", 0, 5, shape);
+            overlay.ShowLine("Line to check movement", 0, 5, shape);
             Native.Hide(overlay.Handle);
             Pump(1250);
             var source = System.Windows.Interop.HwndSource.FromHwnd(overlay.Handle);
@@ -139,7 +139,7 @@ static class Program
             byte[] pixels = new byte[image.PixelWidth * image.PixelHeight * 4];
             image.CopyPixels(pixels, image.PixelWidth * 4, 0);
             Check(!bounds.IsEmpty && pixels.Any(b => b > 100), $"pointer {shape} renders visible glyphs");
-            overlay.ShowLine("Следующая строчка", 1, 5, shape);
+            overlay.ShowLine("Next line", 1, 5, shape);
             Pump(600);
             Check(root.Children.Count == 1, $"pointer {shape} discards the outgoing line");
             over = true;
@@ -330,7 +330,7 @@ static class Program
         double Top(int index) => Row(index).TranslatePoint(new Point(), page.Scroll).Y;
         void Go(int index)
         {
-            page.Update("Караоке", true, false, TimeSpan.FromSeconds(45), lines[index].Time, index, lines);
+            page.Update("Karaoke", true, false, TimeSpan.FromSeconds(45), lines[index].Time, index, lines);
             page.FollowCurrent(wave: true);
         }
         void Settle()
@@ -509,12 +509,12 @@ static class Program
             Check(choices.Single(row => row.IsChecked == true) == choice, $"exclusive selection of {choice.Tag}");
         }
 
-        page.SetMonitorLabel("Основной", false);
-        page.SetMonitorLabel("Активное окно", true);
+        page.SetMonitorLabel("Main", false);
+        page.SetMonitorLabel("Active window", true);
         Check(page.PreviousDisplay.Text == "Основной" && page.DisplayName.Text == "Активное окно" &&
             page.DisplayMove.HasAnimatedProperties && page.PreviousMove.HasAnimatedProperties,
             "old and new monitor names slide together");
-        const string screen = "Экран 12 · 3840×2160";
+        const string screen = "Screen 12 · 3840×2160";
         page.SetMonitorLabel(screen, true);
         page.SetMonitorLabel(screen, true);
         Check(page.DisplayName.Text == screen && page.DisplayMove.HasAnimatedProperties,
@@ -742,20 +742,20 @@ static class Program
         modes.Refresh(false);
         Check(window.Host.Children.Count == initialViews + 1 && window.ModesPage == modes,
             "first access creates a single reusable page");
-        List<AudioService.Channel> channels = [new(null, "Общая громкость", 100, false),
-            new(0, "Системные звуки", 100, false), new((uint)Environment.ProcessId, "DynamicIsland", 100, false),
+        List<AudioService.Channel> channels = [new(null, "Master volume", 100, false),
+            new(0, "System sounds", 100, false), new((uint)Environment.ProcessId, "DynamicIsland", 100, false),
             new(1, "Discord", 80, false), new(2, "Firefox", 100, true), new(3, "Music", 48, false)];
         window.MixerPage.ShowChannels(channels);
-        LiveTask[] tasks = [new("Demo.zip", "Загрузка", "126 МБ", null, IsDownload: true), new("Файлы", "Выполнено 42%", "42%", 42)];
+        LiveTask[] tasks = [new("Demo.zip", "Downloading", "126 MB", null, IsDownload: true), new("Files", "Completed 42%", "42%", 42)];
         window.ShowActivities(tasks);
         Check(window.Host.Children.Count == initialViews + 2, "activity changes leave hidden pages unloaded");
-        Check(window.LiveName.Text == "Demo.zip" && window.LiveMore.Text == "+1" && window.LiveValue.Text == "126 МБ"
+        Check(window.LiveName.Text == "Demo.zip" && window.LiveMore.Text == "+1" && window.LiveValue.Text == "126 MB"
             && ReferenceEquals(window.MediaIndicator.DataContext, tasks[0]), "compact and media indicators share the leading download");
-        Check(window.PlayerLyricBox.ToolTip == null && AutomationProperties.GetHelpText(window.PlayerLyricBox) == "Караоке",
+        Check(window.PlayerLyricBox.ToolTip == null && AutomationProperties.GetHelpText(window.PlayerLyricBox) == "Karaoke",
             "karaoke help stays accessible without a hover popup");
         var lines = Enumerable.Range(0, 15).Select(i => new LyricsService.Line(TimeSpan.FromSeconds(i * 3), "Строка для проверки " + i)).ToArray();
-        lines[0] = new(TimeSpan.Zero, "Swag, всё горит в пепле Blackberry slims'ов");
-        window.KaraokePage.Update("Караоке", true, false, TimeSpan.FromSeconds(45), TimeSpan.FromSeconds(1), 0, lines);
+        lines[0] = new(TimeSpan.Zero, "Swag, everything is burning in the ashes of Blackberry slims");
+        window.KaraokePage.Update("Karaoke", true, false, TimeSpan.FromSeconds(45), TimeSpan.FromSeconds(1), 0, lines);
         Check(MainWindow.LineAt(lines, TimeSpan.FromSeconds(6)) == 2, "exact karaoke timestamp");
         Check(MainWindow.LineAt(lines, TimeSpan.FromSeconds(-1)) == -1, "before first lyric");
         TimeSpan? sought = null;
@@ -834,7 +834,7 @@ static class Program
                 window.ShowActivities(tasks);
                 view.UpdateLayout();
                 Check(window.ActivityHit.ToolTip == null && window.ActivityView.ToolTip == null &&
-                    AutomationProperties.GetHelpText(window.ActivityHit) == "Demo.zip · 128 МБ\nЗагрузка" &&
+                    AutomationProperties.GetHelpText(window.ActivityHit) == "Demo.zip · 128 MB\nDownloading" &&
                     AutomationProperties.GetHelpText(window.ActivityView) == AutomationProperties.GetHelpText(window.ActivityHit),
                     "activity updates refresh accessible details without hover popups");
                 Check(Descendants<ActivityIndicator>(view).First() == download && download.ArrowMove.Y == start,
@@ -883,7 +883,7 @@ static class Program
                 KaraokeEdges(window.KaraokePage, lines, render);
                 window.KaraokePage.ReleaseRows();
                 Check(window.KaraokePage.Rows.Children.Count == 0, "release hidden karaoke rows");
-                window.KaraokePage.Update("Караоке", true, false, TimeSpan.FromSeconds(45), lines[4].Time, 4, lines);
+                window.KaraokePage.Update("Karaoke", true, false, TimeSpan.FromSeconds(45), lines[4].Time, 4, lines);
                 Check(window.KaraokePage.Rows.Children.Count == lines.Length, "reopen karaoke on the same song");
             }
             view.Visibility = Visibility.Collapsed;
@@ -902,8 +902,8 @@ static class Program
             button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         }
         Check(!Descendants<TextBlock>(window.MenuView).Concat(Descendants<TextBlock>(window.ModesPage))
-            .Any(text => text.Text == "Текущие операции"), "no duplicate entries in menu or modes");
-        Click(window.SettingsView, "Текущие операции");
+            .Any(text => text.Text == "Current operations"), "no duplicate entries in menu or modes");
+        Click(window.SettingsView, "Current operations");
         Check(window.ActivitiesPage.Visibility == Visibility.Visible, "open activities via settings");
         Descendants<Button>(window.ActivitiesPage).First().RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Check(window.SettingsView.Visibility == Visibility.Visible, "activities return to settings");

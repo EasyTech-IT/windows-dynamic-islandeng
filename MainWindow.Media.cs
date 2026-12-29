@@ -17,7 +17,7 @@ public partial class MainWindow
     const double ToastSeconds = 3.2;
     const double PeakFallback = 0.4;
     const double IconBlur = 6;
-    const string UnknownArtist = "Неизвестный исполнитель";
+    const string UnknownArtist = "Unknown Artist";
     static readonly Duration TintTime = Ms(450);
 
     readonly SpectrumService _spectrum = new();

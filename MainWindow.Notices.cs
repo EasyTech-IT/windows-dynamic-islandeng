@@ -58,15 +58,15 @@ public partial class MainWindow
         {
             string[] before = was.Tunnels, after = now.Tunnels;
             if (after.Except(before).FirstOrDefault() is { } up)
-                Notify(Glyph.Vpn, _green, "VPN включён", up, from: Glyph.VpnOff);
+                Notify(Glyph.Vpn, _green, "VPN enabled", up, from: Glyph.VpnOff);
             else if (before.Except(after).FirstOrDefault() is { } down)
-                Notify(Glyph.VpnOff, _dim, "VPN отключён", down, from: Glyph.Vpn);
+                Notify(Glyph.VpnOff, _dim, "VPN disabled", down, from: Glyph.Vpn);
             return;
         }
 
         if (now.Link == NetworkService.Link.None)
         {
-            Notify(Glyph.Offline, _red, "Нет сети", "Подключение потеряно", from: Glyph.Wifi);
+            Notify(Glyph.Offline, _red, "No network", "Connection lost", from: Glyph.Wifi);
             return;
         }
 
@@ -77,9 +77,9 @@ public partial class MainWindow
             NetworkService.Link.Wired => "Ethernet",
             _ when now.Name.Length > 0 => now.Name,
             NetworkService.Link.Wifi => "Wi-Fi",
-            _ => "Мобильная сеть",
+            _ => "Mobile network",
         };
-        if (now.Internet) Notify(icon, _green, title, wifi ? "Wi-Fi подключён" : "Сеть подключена");
-        else Notify(icon, _orange, title, "Без доступа к интернету");
+        if (now.Internet) Notify(icon, _green, title, wifi ? "Wi-Fi connected" : "Network connected");
+        else Notify(icon, _orange, title, "No internet access");
     }
 }

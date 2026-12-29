@@ -17,9 +17,9 @@ public partial class MainWindow
     const double VolumeHudSeconds = 1.6, ChargeSeconds = 3, FocusSeconds = 2.2;
     const double ChargeFillWidth = 20;
     const int HeadsetLowPercent = 20, HeadsetCriticalPercent = 10;
-    const string MutedLabel = "выкл";
+    const string MutedLabel = "off";
     static readonly TimeSpan OvershootHold = TimeSpan.FromMilliseconds(140);
-    static readonly CultureInfo Russian = new("ru-RU");
+    static readonly CultureInfo Russian = new("en-US");
 
     readonly Spring _volumeOvershoot = new(0, 420, 18);
     readonly DelayedAction _overshootTimeout;
@@ -168,12 +168,12 @@ public partial class MainWindow
         PlayerHeadsetIcon.Fill = PlayerHeadsetText.Foreground = low ? _red : _dim;
         if (output == null) return;
 
-        string name = device.Name.Length > 0 ? device.Name : "Вывод звука";
+        string name = device.Name.Length > 0 ? device.Name : "Output Device";
         bool Passed(int mark) => was > mark && level <= mark;
         if (announce && known)
             ShowHeadset(name, HeadsetModel(device), level, low);
         else if (announce)
-            Notify(icon, Brushes.White, device.Kind.Length > 0 ? device.Kind : "Аудиоустройство", name);
+            Notify(icon, Brushes.White, device.Kind.Length > 0 ? device.Kind : "Audio Device", name);
         else if (known && (Passed(HeadsetLowPercent) || Passed(HeadsetCriticalPercent)))
             ShowHeadset(name, HeadsetModel(device), level, true);
     }
@@ -187,7 +187,7 @@ public partial class MainWindow
         if (first) return;
 
         FocusIcon.Fill = FocusText.Foreground = quiet ? _indigo : _dim;
-        FocusText.Text = quiet ? "Вкл." : "Выкл.";
+        FocusText.Text = quiet ? "On." : "Off.";
         ShowTransient(View.Focus, FocusSeconds);
 
         IEasingFunction ease = quiet ? new BackEase { EasingMode = EasingMode.EaseOut, Amplitude = 0.5 } : new CubicEase { EasingMode = EasingMode.EaseOut };

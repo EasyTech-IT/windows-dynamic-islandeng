@@ -65,7 +65,7 @@ public partial class KaraokeView : UserControl
     {
         Track.Text = name;
         Empty.SetVisible(lines.Length == 0);
-        Empty.Text = pending ? "Ищу текст…" : "Нет синхронного текста";
+        Empty.Text = pending ? "Looking for lyrics…" : "No synchronized lyrics";
         if (!ReferenceEquals(_lines, lines) || _canSeek != seekable || _effects != Settings.LyricEffects)
         {
             _current = -1;
@@ -107,8 +107,8 @@ public partial class KaraokeView : UserControl
             if (_manualUntil == 0 && IsVisible) FollowCurrent(wave: true);
         }
         if (_manualUntil > 0 && Environment.TickCount64 >= _manualUntil) FollowCurrent();
-        Hint.Text = _manualUntil > 0 ? "Вернуться к текущей строке"
-            : !_canSeek ? "Перемотка недоступна" : "Нажмите на строку для перехода";
+        Hint.Text = _manualUntil > 0 ? "Return to current line"
+            : !_canSeek ? "Seek unavailable" : "Tap a line to jump";
         Follow.SetVisible(lines.Length > 0);
         if (current < 0) return;
         var end = current + 1 < lines.Length ? lines[current + 1].Time : duration;

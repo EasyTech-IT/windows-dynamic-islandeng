@@ -38,11 +38,11 @@
         </Style>
     </UserControl.Resources>
     <local:RowList x:Name="Rows" Margin="10,8,10,10">
-        <Button Style="{DynamicResource BackButton}" Content="ЭКРАН И РЕЖИМЫ" Click="Back_Click"/>
-        <Button Style="{DynamicResource RowButton}" Click="Monitor_Click" AutomationProperties.HelpText="Нажмите для смены экрана">
+        <Button Style="{DynamicResource BackButton}" Content="DISPLAY &amp; MODES" Click="Back_Click"/>
+        <Button Style="{DynamicResource RowButton}" Click="Monitor_Click" AutomationProperties.HelpText="Click to switch displays">
             <Grid>
                 <local:Icon Style="{DynamicResource RowIcon}" Kind="Monitor"/>
-                <TextBlock Style="{DynamicResource RowLabel}" Text="Монитор"/>
+                <TextBlock Style="{DynamicResource RowLabel}" Text="Monitor"/>
                 <Grid Margin="106,0,20,0" Height="24" ClipToBounds="True" TextElement.Foreground="{DynamicResource Dim}">
                     <TextBlock x:Name="PreviousDisplay" Opacity="0" TextAlignment="Right" VerticalAlignment="Center"
                                TextTrimming="CharacterEllipsis">
@@ -60,40 +60,40 @@
             <Grid>
                 <local:Icon Style="{DynamicResource RowIcon}" Kind="Gap"/>
                 <StackPanel Margin="29,0,52,0">
-                    <TextBlock Text="Скрывать за краем"/>
-                    <TextBlock Style="{StaticResource Detail}" Text="Для меню потяните полоску вниз"/>
+                    <TextBlock Text="Hide at screen edge"/>
+                    <TextBlock Style="{StaticResource Detail}" Text="Pull the tab down for the menu"/>
                 </StackPanel>
                 <local:Toggle x:Name="AutoHideSwitch" Style="{DynamicResource RowSwitch}"/>
             </Grid>
         </Button>
         <Border Height="1" Margin="12,7" Background="#24FFFFFF"/>
-        <TextBlock Style="{DynamicResource Caption}" Margin="12,2,0,4" Text="РЕЖИМ РАБОТЫ"/>
+        <TextBlock Style="{DynamicResource Caption}" Margin="12,2,0,4" Text="OPERATING MODE"/>
         <RadioButton Style="{StaticResource ModeRow}" Tag="{x:Static local:IslandMode.Normal}" Click="Mode_Click">
             <Grid>
                 <local:Icon Style="{DynamicResource RowIcon}" Kind="Sun"/>
                 <StackPanel Margin="29,0,0,0">
-                    <TextBlock Text="Обычный"/>
-                    <TextBlock Style="{StaticResource Detail}" Text="Без дополнительных ограничений"/>
+                    <TextBlock Text="Normal"/>
+                    <TextBlock Style="{StaticResource Detail}" Text="No additional restrictions"/>
                 </StackPanel>
             </Grid>
         </RadioButton>
         <RadioButton Style="{StaticResource ModeRow}" Tag="{x:Static local:IslandMode.Game}" Click="Mode_Click"
-                     AutomationProperties.HelpText="Таймер прозвонит. Стекло, эквалайзер, фон плеера и отслеживание операций отключены.">
+                     AutomationProperties.HelpText="The timer will still ring. Glass, equalizer, player backdrop and activity tracking are disabled.">
             <Grid>
                 <local:Icon Style="{DynamicResource RowIcon}" Kind="Moon"/>
                 <StackPanel Margin="29,0,0,0">
-                    <TextBlock Text="Игровой"/>
-                    <TextBlock Style="{StaticResource Detail}" Text="Скрывает уведомления, упрощает эффекты"/>
+                    <TextBlock Text="Game"/>
+                    <TextBlock Style="{StaticResource Detail}" Text="Hides notifications, simplifies effects"/>
                 </StackPanel>
             </Grid>
         </RadioButton>
         <RadioButton Style="{StaticResource ModeRow}" Tag="{x:Static local:IslandMode.Economy}" Click="Mode_Click"
-                     AutomationProperties.HelpText="Эквалайзер работает без анализа спектра. Прогресс операций обновляется реже.">
+                     AutomationProperties.HelpText="The equalizer runs without spectrum analysis. Activity progress refreshes less often.">
             <Grid>
                 <local:Icon Style="{DynamicResource RowIcon}" Kind="Battery"/>
                 <StackPanel Margin="29,0,0,0">
-                    <TextBlock Text="Энергосбережение"/>
-                    <TextBlock Style="{StaticResource Detail}" Text="До 30 кадров/с, уведомления остаются"/>
+                    <TextBlock Text="Power saving"/>
+                    <TextBlock Style="{StaticResource Detail}" Text="Up to 30 fps, notifications stay on"/>
                 </StackPanel>
             </Grid>
         </RadioButton>

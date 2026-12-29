@@ -59,7 +59,7 @@ public partial class MainWindow
         WeatherNow.SetVisible(now != null);
         WeatherHours.SetVisible(now != null);
         WeatherNote.SetVisible(now == null);
-        PlaceText.Text = Settings.Place?.Name ?? "Автоматически";
+        PlaceText.Text = Settings.Place?.Name ?? "Automatically";
         if (now != null) ShowWeather(now);
         else ShowWeatherNote();
         FitWeatherPage();
@@ -73,16 +73,16 @@ public partial class MainWindow
         WeatherDegrees.Text = InfoWeather.Text;
         WeatherSky.Text = now.Sky switch
         {
-            Sky.Clear => "Ясно",
-            Sky.Cloudy => "Облачно",
-            Sky.Overcast => "Пасмурно",
-            Sky.Fog => "Туман",
-            Sky.Rain => "Дождь",
-            Sky.Snow => "Снег",
-            _ => "Гроза",
+            Sky.Clear => "Clear",
+            Sky.Cloudy => "Cloudy",
+            Sky.Overcast => "Overcast",
+            Sky.Fog => "Fog",
+            Sky.Rain => "Rain",
+            Sky.Snow => "Snow",
+            _ => "Storm",
         };
-        WeatherFeels.Text = "Ощущается как " + DescribeDegrees(now.Feels);
-        WeatherWind.Text = $"Ветер {now.Wind} м/с";
+        WeatherFeels.Text = "Feels like " + DescribeDegrees(now.Feels);
+        WeatherWind.Text = $"Wind {now.Wind} m/s";
 
         for (int i = 0; i < _weatherHours.Count; i++)
         {
@@ -102,10 +102,10 @@ public partial class MainWindow
     {
         (string title, string text, string action) = _weather.State switch
         {
-            WeatherService.Stage.Off => ("Погода выключена", "Остров не узнаёт, где вы, и ничего не запрашивает", "Включить"),
-            WeatherService.Stage.NoPlace => ("Нет доступа к месту", "Включите в Windows расположение и доступ к нему для классических приложений или выберите город", "Открыть параметры"),
-            WeatherService.Stage.Failed => ("Не получилось", "Остров попробует ещё раз сам", "Попробовать сейчас"),
-            _ => ("Узнаю погоду…", "", ""),
+            WeatherService.Stage.Off => ("Weather is off", "Island doesn't know where you are, and doesn't request anything", "Enable"),
+            WeatherService.Stage.NoPlace => ("No access to location", "Enable location access for classic apps in Windows or select a city", "Open settings"),
+            WeatherService.Stage.Failed => ("Failed", "Island will try again itself", "Try again"),
+            _ => ("Fetching weather…", "", ""),
         };
         WeatherNoteTitle.Text = title;
         WeatherNoteText.Text = text;
@@ -229,7 +229,7 @@ public partial class MainWindow
             _placeSearch.Cancel();
             _found = [];
         }
-        PlaceStatus.Text = enough && _found.Length == 0 ? "Ищу…" : "";
+        PlaceStatus.Text = enough && _found.Length == 0 ? "Searching…" : "";
         ShowPlaces();
     }
 
@@ -241,7 +241,7 @@ public partial class MainWindow
             string query = PlaceQuery.Text.Trim();
             _found = await WeatherService.SearchAsync(query, searching.Token);
             _foundFor = query;
-            PlaceStatus.Text = _found.Length == 0 ? "Ничего не нашлось" : "";
+            PlaceStatus.Text = _found.Length == 0 ? "Nothing found" : "";
         }
         catch (OperationCanceledException) when (searching.IsCancellationRequested)
         {
@@ -251,7 +251,7 @@ public partial class MainWindow
         {
             if (ex is not (HttpRequestException or TaskCanceledException)) App.Log(ex);
             _found = [];
-            PlaceStatus.Text = "Не получилось найти";
+            PlaceStatus.Text = "Search failed";
         }
         ShowPlaces();
     }

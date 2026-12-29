@@ -93,7 +93,7 @@ public partial class MixerView : UserControl
         Master.SetVisible(Master.Content != null);
         var apps = rows.Where(r => r.Channel.ProcessId.HasValue).ToArray();
         Apps.ItemsSource = apps;
-        Hint.Text = Master.Content == null ? "Нет устройства вывода" : "Запустите звук в приложении";
+        Hint.Text = Master.Content == null ? "No output device" : "Play sound in an app";
         Hint.SetVisible(apps.Length == 0);
         Height = 98 + 42 * Math.Clamp(apps.Length, 1, 6);
     }

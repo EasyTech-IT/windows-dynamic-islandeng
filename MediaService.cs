@@ -12,7 +12,7 @@ namespace DynamicIsland;
 
 sealed class MediaService
 {
-    const string Untitled = "Без названия";
+    const string Untitled = "Untitled";
     const string BarSeparator = " – ";
     const int MinPercentToMeasure = 10;
     const int PollPlayingMs = 250, PollPausedMs = 1000;

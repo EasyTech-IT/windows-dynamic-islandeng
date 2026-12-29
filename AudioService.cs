@@ -103,14 +103,14 @@ sealed class AudioService : IDisposable
     {
         var channels = new List<Channel>();
         if (TryGetVolume(out float level, out bool muted))
-            channels.Add(new(null, "Общая громкость", (int)Math.Round(level * 100), muted));
+            channels.Add(new(null, "Master Volume", (int)Math.Round(level * 100), muted));
 
         var seen = new HashSet<uint>();
         VisitChannels((id, volume) =>
         {
             if (seen.Contains(id) || volume.GetMasterVolume(out float value) != 0 || volume.GetMute(out bool mute) != 0) return;
             seen.Add(id);
-            string name = "Системные звуки";
+            string name = "System Sounds";
             if (id != 0)
             {
                 try

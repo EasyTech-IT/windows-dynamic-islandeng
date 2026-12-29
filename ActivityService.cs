@@ -106,10 +106,10 @@ sealed class ActivityService : IDisposable
         string app = process.ToLowerInvariant();
         string? title = app switch
         {
-            "explorer" => "Файлы",
+            "explorer" => "Files",
             "7zg" or "7zfm" => "7-Zip",
             "winrar" => "WinRAR",
-            "idman" or "fdm" => "Загрузка",
+            "idman" or "fdm" => "Download",
             _ => null,
         };
         Match match = Progress.Match(caption);
@@ -152,10 +152,10 @@ sealed class ActivityService : IDisposable
             _downloads[file.Name] = (file.Length, changed);
             if (now - changed > Recent) continue;
             double megabytes = file.Length / 1048576d;
-            string size = megabytes < 1 ? $"{file.Length / 1024} КБ" :
-                megabytes < 1024 ? $"{megabytes:0.#} МБ" : $"{megabytes / 1024:0.#} ГБ";
+            string size = megabytes < 1 ? $"{file.Length / 1024} KB" :
+                megabytes < 1024 ? $"{megabytes:0.#} MB" : $"{megabytes / 1024:0.#} GB";
             bool waiting = now - changed > TimeSpan.FromSeconds(5);
-            yield return new(Path.GetFileNameWithoutExtension(file.Name), waiting ? "Нет новых данных" : "Загрузка",
+            yield return new(Path.GetFileNameWithoutExtension(file.Name), waiting ? "No new data" : "Downloading",
                 size, null, IsDownload: true, Waiting: waiting);
         }
     }
