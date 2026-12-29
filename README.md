@@ -76,6 +76,19 @@ Enable **Appearance → Bass the Cat**. Bass nods to the music and falls asleep 
 
 <p align="center"><img src="docs/bass.gif" alt="Bass the cat shows the clock, moves to music, and falls asleep"></p>
 
+## Automation and Repository Setup
+
+This English version is hosted at [EasyTech-IT/windows-dynamic-islandeng](https://github.com/EasyTech-IT/windows-dynamic-islandeng).
+
+### Required Secrets
+To enable automated workflows (upstream syncing and releases), configure the following in your GitHub Repository Settings (Settings > Secrets and variables > Actions):
+- `GH_TOKEN`: Personal Access Token with repo and workflow permissions.
+- `LLM_API_KEY`: API key for automated translation of upstream changes (if using a custom translation script).
+
+### Workflows
+- **Sync Upstream (`sync-upstream-en.yml`)**: Runs monthly to fetch changes from `mihailkotovski/DynamicIsland`.
+- **Build & Release (`release-from-my-repo.yml`)**: Automatically compiles and publishes releases when a version tag (`v*`) is pushed.
+
 ---
 
 [Building and Tests](docs/development.md) · [Privacy](docs/privacy.md)
