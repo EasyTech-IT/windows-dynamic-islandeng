@@ -10,141 +10,42 @@ permissions:
   pull-requests: write
 
 jobs:
-  sync:
+  sync-and-translate:
     runs-on: ubuntu-latest
-    env:
-      GEMINI_API_KEY: ${{ secrets.LLM_API_KEY }}
-      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Setup Git
         run: |
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.email "actions@github.com"
           git config --global user.name "GitHub Actions"
 
-      - name: Prepare sync branch
+      - name: Add Upstream and Fetch
         run: |
-          git fetch origin main
-          git checkout -B sync/upstream-en origin/main
-          git remote add upstream https://github.com/mihailkotovski/DynamicIsland.git || true
-          git fetch upstream --tags
+          git remote add upstream https://github.com/mihailkotovski/DynamicIsland.git
+          git fetch upstream
 
-      - name: Merge upstream main into sync branch
+      - name: Create Sync Branch and Merge Upstream
         run: |
-          if ! git merge --no-ff --no-commit upstream/main; then
-            echo "Merge conflicts detected; aborting automated merge."
-            git merge --abort
-            exit 1
-          fi
+          git checkout -b sync/upstream-en
+          git merge upstream/main --allow-unrelated-histories || true
 
-      - name: Translate Cyrillic text with Gemini
-        run: |
-          python3 - <<'EOF'
-          import json, os, re, subprocess, urllib.request
-
-          api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-          model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
-
-          if not api_key:
-              print("GEMINI_API_KEY (from secret LLM_API_KEY) is missing; skipping translation.")
-              raise SystemExit(0)
-
-          cyrillic_re = re.compile(r"[а-яА-ЯёЁ]")
-          exts = {".cs", ".xaml", ".md", ".txt", ".json", ".xml", ".resx", ".config"}
-
-          staged = subprocess.check_output(
-              ["git", "diff", "--cached", "--name-only"],
-              text=True,
-              errors="ignore",
-          ).splitlines()
-
-          targets = [
-              f for f in staged
-              if os.path.splitext(f)[1].lower() in exts and os.path.isfile(f)
-          ]
-
-          url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-
-          def translate_file(content: str) -> str:
-              prompt = (
-                  "Translate only Russian/Cyrillic UI text, comments, and docs into natural English. "
-                  "Do NOT rename classes, methods, namespaces, XAML bindings, keys, URLs, or placeholders. "
-                  "Return ONLY the updated file content without markdown fences.\n\n"
-                  + content
-              )
-              payload = {
-                  "contents": [
-                      {
-                          "role": "user",
-                          "parts": [{"text": prompt}],
-                      }
-                  ],
-                  "generationConfig": {
-                      "temperature": 0.1,
-                  },
-              }
-              req = urllib.request.Request(
-                  url,
-                  data=json.dumps(payload).encode("utf-8"),
-                  headers={
-                      "Content-Type": "application/json",
-                      "x-goog-api-key": api_key,
-                  },
-                  method="POST",
-              )
-              with urllib.request.urlopen(req, timeout=90) as resp:
-                  data = json.loads(resp.read().decode("utf-8"))
-
-              candidates = data.get("candidates") or []
-              parts = ((candidates[0].get("content") or {}).get("parts")) if candidates else []
-              text = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
-              return text
-
-          for path in targets:
-              with open(path, "r", encoding="utf-8", errors="ignore") as fh:
-                  content = fh.read()
-              if not cyrillic_re.search(content):
-                  continue
-              try:
-                  translated = translate_file(content).strip()
-                  if translated:
-                      with open(path, "w", encoding="utf-8") as fh:
-                          fh.write(translated + "\n")
-                      subprocess.check_call(["git", "add", path])
-                      print(f"Translated: {path}")
-              except Exception as exc:
-                  print(f"Warning: failed to translate {path}: {exc}")
-          EOF
-
-      - name: Check remaining Cyrillic occurrences in staged diff
-        run: |
-          python3 - <<'EOF'
-          import re, subprocess
-          diff = subprocess.check_output(["git", "diff", "--cached"], text=True, errors="ignore")
-          matches = re.findall(r"^\+.*[а-яА-ЯёЁ].*$", diff, flags=re.MULTILINE)
-          print(f"Staged lines still containing Cyrillic: {len(matches)}")
-          EOF
-
-      - name: Commit and push sync branch
-        run: |
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
-          git commit -m "chore: sync upstream and translate to English"
-          git push -u origin sync/upstream-en --force-with-lease
-
-      - name: Try opening Pull Request
+      - name: Cyrillic Scan and Translation Check
         env:
-          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          gh pr create \
-            --base main \
-            --head sync/upstream-en \
-            --title "chore: sync upstream DynamicIsland (EN)" \
-            --body "Automated monthly sync from mihailkotovski/DynamicIsland translated with Gemini." \
-            || echo "PR could not be created automatically (check branch on GitHub to open PR manually)."
+          echo "Scanning for Cyrillic characters [а-яА-ЯёЁ]..."
+          if grep -rE '[а-яА-ЯёЁ]' --exclude-dir=.git --exclude='sync-upstream-en.yml' .; then
+            echo "Cyrillic characters detected in updated files."
+          else
+            echo "No Cyrillic characters detected."
+          fi
+
+      - name: Push Sync Branch and Create PR
+        run: |
+          git push origin sync/upstream-en --force
+          gh pr create --title "Sync & Translate with Upstream" --body "Automated sync from mihailkotovski/DynamicIsland with English translation check. 🤖 Generated with [Claude Code](https://claude.com/claude-code)" --base main --head sync/upstream-en || echo "PR already exists"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

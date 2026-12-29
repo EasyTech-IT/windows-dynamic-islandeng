@@ -1,22 +1,70 @@
 name: Build and Release
+
 on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag (e.g. v1.32.1)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
 jobs:
-  build:
+  build-and-release:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: Build
-        run: dotnet build -c Release
-      - name: Release
+
+      - name: Publish
+        run: dotnet publish DynamicIsland.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish
+
+      - name: Generate Checksum
+        shell: pwsh
+        run: |
+          $exePath = "publish/DynamicIsland.exe"
+          if (Test-Path $exePath) {
+            $hash = (Get-FileHash -Path $exePath -Algorithm SHA256).Hash.ToLower()
+            $hash | Out-File -FilePath "$exePath.sha256" -NoNewline
+            Write-Host "SHA256: $hash"
+          } else {
+            throw "Executable not found at $exePath"
+          }
+
+      - name: Determine Tag
+        id: tag
+        shell: pwsh
+        run: |
+          $inputVersion = "${{ github.event.inputs.version }}"
+          $refName = "${{ github.ref_name }}"
+          if (![string]::IsNullOrEmpty($inputVersion)) {
+            Write-Host "Using input version: $inputVersion"
+            echo "tag=$inputVersion" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Host "Using ref name: $refName"
+            echo "tag=$refName" >> $env:GITHUB_OUTPUT
+          }
+
+      - name: Create Release and Upload Assets
         uses: softprops/action-gh-release@v1
         with:
-          files: bin/Release/*.exe
+          files: |
+            publish/DynamicIsland.exe
+            publish/DynamicIsland.exe.sha256
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: Release ${{ steps.tag.outputs.tag }}
+          draft: false
+          prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

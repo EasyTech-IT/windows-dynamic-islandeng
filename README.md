@@ -4,7 +4,7 @@
 
 Music, timer, and system notifications at the top edge of your screen.
 
-**[Download DynamicIsland.exe](https://github.com/mihailkotovski/DynamicIsland/releases/latest/download/DynamicIsland.exe)** · [All Releases](https://github.com/mihailkotovski/DynamicIsland/releases)
+**[Download DynamicIsland.exe](https://github.com/EasyTech-IT/windows-dynamic-islandeng/releases/latest/download/DynamicIsland.exe)** · [All Releases](https://github.com/EasyTech-IT/windows-dynamic-islandeng/releases)
 
 Windows 10 (2004 and newer) and Windows 11 · x64 · Portable (No installation required)
 

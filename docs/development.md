@@ -3,8 +3,8 @@
 Requires [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```bash
-git clone https://github.com/mihailkotovski/DynamicIsland.git
-cd DynamicIsland
+git clone https://github.com/EasyTech-IT/windows-dynamic-islandeng.git
+cd windows-dynamic-islandeng
 dotnet run -c Release
 ```
 
@@ -24,7 +24,7 @@ Tests cover the timer and alarm priority, monitor selection, update rollback, ac
 
 ## Releasing a New Version
 
-Releases are built by GitHub Actions ([release.yml](../.github/workflows/release.yml)) — replace X.Y.Z with the new version number.
+Releases are built by GitHub Actions in [release-from-my-repo.yml](../.github/workflows/release-from-my-repo.yml), which publishes only from this repository. Replace X.Y.Z with the new version number, then either push the tag or run the workflow manually with the version filled in.
 
 ```bash
 git tag -a vX.Y.Z -m "- Update page
@@ -33,6 +33,10 @@ git push origin vX.Y.Z
 ```
 
 The tag message becomes the release description, and lines starting with `- ` are shown on the update page under "What's New" (up to six). For tags without a message, GitHub writes the description, and no list will be shown on the update page.
+
+The workflow also accepts a manual `workflow_dispatch` run with an optional version input; when it is empty the ref name is used as the tag. It builds a self-contained single-file `DynamicIsland.exe` and uploads it together with `DynamicIsland.exe.sha256`.
+
+After the sync pull request is merged, bump the version, push the new tag (or dispatch the release workflow with that version) so the app's update check and this build produce the same tag. The app looks up `https://api.github.com/repos/EasyTech-IT/windows-dynamic-islandeng/releases/latest` and downloads the asset named `DynamicIsland.exe`, so the asset name must not change.
 
 ## Fonts
 
